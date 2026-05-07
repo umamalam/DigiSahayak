@@ -1,0 +1,53 @@
+modules = ["nodejs-20", "python-3.11", "postgresql-16"]
+[nix]
+channel = "stable-25_05"
+packages = ["unzip"]
+
+[agent]
+expertMode = true
+integrations = ["google-mail:1.0.0"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Next.js Dev Server"
+
+[[workflows.workflow]]
+name = "Next.js Dev Server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd DigiSahayak && npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[userenv]
+
+[userenv.shared]
+JWT_SECRET = "digisahayak-jwt-secret-key-2025-production"
+JWT_EXPIRES_IN = "7d"
+OTP_EXPIRY_MIN = "10"
+BCRYPT_SALT_ROUNDS = "10"
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = "587"
+SMTP_USER = "umamalam4@gmail.com"
+EMAIL_FROM = "Umam Alam <umamalam4@gmail.com>"
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["bash", "-c", "cd DigiSahayak && npm start"]
+build = ["bash", "-c", "cd DigiSahayak && npm run build"]
