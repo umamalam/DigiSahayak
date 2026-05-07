@@ -6,7 +6,7 @@ import { verifyToken } from '@/lib/auth/utils';
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const token = req.cookies.get('auth_token')?.value;
@@ -20,7 +20,8 @@ export async function DELETE(
       return NextResponse.json({ error: 'Forbidden - Admin access required' }, { status: 403 });
     }
 
-    const empId = parseInt(params.id);
+    const { id } = await params;
+    const empId = parseInt(id);
 
     await db.delete(users).where(eq(users.id, empId));
 

@@ -6,7 +6,7 @@ import { verifyToken } from '@/lib/auth/utils';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const token = request.cookies.get('auth_token')?.value;
@@ -19,7 +19,8 @@ export async function GET(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const applicationId = parseInt(params.id);
+    const { id } = await params;
+    const applicationId = parseInt(id);
     
     const application = await db
       .select({

@@ -414,7 +414,7 @@ export default function AdminNotificationsPage() {
                           </button>
                         )}
                         {notif.isRead && (
-                          <CheckCircle className="w-4 h-4 text-green-400" title="Read" />
+                          <CheckCircle className="w-4 h-4 text-green-400" />
                         )}
                       </div>
                     </div>
