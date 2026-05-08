@@ -55,10 +55,10 @@ export async function GET(
       return NextResponse.json({ error: 'Application not found' }, { status: 404 });
     }
 
-    let documents = [];
-    if (application.attachedDocuments) {
-      try {
-        const docIds = JSON.parse(application.attachedDocuments);
+   let documents: any[] = [];
+if (application.attachedDocuments) {
+  try {
+    const docIds = JSON.parse(application.attachedDocuments);
         if (docIds.length > 0) {
           documents = await db
             .select()
