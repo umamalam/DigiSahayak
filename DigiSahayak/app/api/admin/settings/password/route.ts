@@ -42,7 +42,7 @@ export async function PATCH(request: NextRequest) {
 
     // Fetch admin's current password hash from DB
     const admin = await db
-      .select({ id: users.id, password: users.password })
+     .select({ id: users.id, passwordHash: users.passwordHash })
       .from(users)
       .where(eq(users.id, session.id))
       .get();
@@ -52,7 +52,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     // Verify the current password
-    const isCorrect = await verifyPassword(oldPassword, admin.password);
+    const isCorrect = await verifyPassword(oldPassword, admin.passwordHash);
     if (!isCorrect) {
       return NextResponse.json(
         { error: 'Current password is incorrect. Please try again.' },
@@ -61,7 +61,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     // Prevent reuse of the same password
-    const isSame = await verifyPassword(newPassword, admin.password);
+    const isSame = await verifyPassword(newPassword, admin.passwordHash);
     if (isSame) {
       return NextResponse.json(
         { error: 'New password must be different from your current password.' },
@@ -73,7 +73,7 @@ export async function PATCH(request: NextRequest) {
     const hashed = await hashPassword(newPassword);
     await db
       .update(users)
-      .set({ password: hashed })
+      .set({ passwordHash: hashed })
       .where(eq(users.id, admin.id))
       .run();
 
