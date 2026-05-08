@@ -68,10 +68,10 @@ export async function POST(request: Request) {
   .get();
     return Response.json({
       application: {
-        id: newApp[0].id,
-        schemeId: newApp[0].schemeId,
-        status: newApp[0].status,
-        appliedAt: newApp[0].appliedAt,
+       id: newApp.id,
+schemeId: newApp.schemeId,
+status: newApp.status,
+appliedAt: newApp.appliedAt,
       },
     });
   } catch (error) {
