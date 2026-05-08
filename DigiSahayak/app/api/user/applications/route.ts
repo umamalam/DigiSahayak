@@ -57,14 +57,15 @@ export async function POST(request: Request) {
     }
 
     const newApp = await db
-    .values({
-  userId: user[0].id,
-  schemeId,
-  applicationNumber: `APP-${Date.now()}`,
-  status: status || 'Not Started',
-})  
-      .returning();
-
+  .insert(userApplications)
+  .values({
+    userId: user[0].id,
+    schemeId,
+    applicationNumber: `APP-${Date.now()}`,
+    status: status || 'Not Started',
+  })
+  .returning()
+  .get();
     return Response.json({
       application: {
         id: newApp[0].id,
